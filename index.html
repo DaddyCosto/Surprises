@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Joyeux Anniversaire 17 ans</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Playfair Display', serif;
+}
+
+html,body{
+    height:100%;
+    scroll-snap-type:y mandatory;
+    overflow-y:scroll;
+    background:#f8e6d8;
+}
+
+section{
+    height:100vh;
+    scroll-snap-align:start;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    position:relative;
+    padding:20px;
+}
+
+/* SLIDE 1 */
+#slide1{
+    background:url("100.jpg") center/cover no-repeat;
+    color:#b76e79;
+}
+
+.confetti{
+    position:absolute;
+    top:-10px;
+    width:20px;
+    height:20px;
+    background:gold;
+    animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+    to{ transform:translateY(110vh) rotate(360deg); }
+}
+
+/* SLIDE 2 & 5 images */
+.real-animal{
+    max-width:320px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    margin-bottom:20px;
+}
+
+/* SLIDE 4 button */
+#musicBtn{
+    padding:15px 30px;
+    background:#d4af37;
+    border:none;
+    border-radius:30px;
+    font-size:22px;
+    cursor:pointer;
+    position:absolute;
+}
+
+/* Fireworks */
+.firework{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:gold;
+    border-radius:50%;
+    animation:explode 1.5s infinite;
+}
+
+@keyframes explode{
+    0%{transform:scale(0);}
+    100%{transform:scale(5); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SLIDE 1 -->
+<section id="slide1">
+    <h1>🎉 Joyeux Anniversaire 🎉</h1>
+    <h2>Zanzè Angeline</h2>
+    <h1>17 ans</h1>
+</section>
+
+<!-- SLIDE 2 -->
+<section>
+    <img src="chat.jpg" alt="Chat réel" class="real-animal">
+    <h2>🐱 Joyeux anniversaire Angeline 🐱</h2>
+    <p>Ce chat t’envoie plein de câlins et de bonheur ✨</p>
+</section>
+
+<!-- SLIDE 3 -->
+<section>
+    <h2>🌟 Le Mythe de la 17ème Étoile 🌟</h2>
+    <p>
+        On raconte qu’à 17 ans, une étoile spéciale s’allume dans le ciel.
+        Elle n’apparaît qu’une fois dans une vie et symbolise la beauté,
+        la force et les rêves qui commencent à devenir réalité.
+        Cette étoile porte aujourd’hui ton nom, Angeline.
+    </p>
+</section>
+
+<!-- SLIDE 4 -->
+<section>
+    <h2>🎶 Touche-moi 🎶</h2>
+    <button id="musicBtn">Touche-moi</button>
+    <audio id="music" src="music.mp3"></audio>
+</section>
+
+<!-- SLIDE 5 -->
+<section>
+    <img src="chien.jpg" alt="Chien réel" class="real-animal">
+    <h2>🐶 Joyeux anniversaire 🐶</h2>
+    <p>Ce chien te souhaite amour, fidélité et joie 🐾</p>
+</section>
+
+<!-- SLIDE 6 FINAL -->
+<section>
+    <h1>🎆 Message Final 🎆</h1>
+    <h2>Lawson Jean Pierre te souhaite</h2>
+    <h2>le meilleur des anniversaires 💖</h2>
+</section>
+
+<script>
+/* Confettis slide 1 */
+for(let i=0;i<40;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"%";
+    c.style.animationDelay=Math.random()*4+"s";
+    document.getElementById("slide1").appendChild(c);
+}
+
+/* Bouton musique mobile */
+const btn=document.getElementById("musicBtn");
+const music=document.getElementById("music");
+let moves=0;
+
+btn.addEventListener("click",()=>{
+    music.play();
+});
+
+setInterval(()=>{
+    if(moves<3){
+        btn.style.left=Math.random()*70+"%";
+        btn.style.top=Math.random()*70+"%";
+        moves++;
+    }
+},800);
+
+/* Feux d'artifice final */
+const last=document.querySelectorAll("section")[5];
+for(let i=0;i<20;i++){
+    let f=document.createElement("div");
+    f.className="firework";
+    f.style.left=Math.random()*100+"%";
+    f.style.top=Math.random()*100+"%";
+    last.appendChild(f);
+}
+</script>
+
+</body>
+</html>
